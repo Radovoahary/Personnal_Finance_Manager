@@ -1,0 +1,19 @@
+.icon {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    margin-right: 10px;
+    position: relative;
+}
+
+.icon-dashboard::before
+{
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: var(--primary);
+    left: 0;
+    bottom: 0;
+    box-shadow: 6px -4px 0 var(--secondary), 12px -8px 0 var(--accent);
+}
