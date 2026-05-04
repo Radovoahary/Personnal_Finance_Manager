@@ -17,3 +17,72 @@
     bottom: 0;
     box-shadow: 6px -4px 0 var(--secondary), 12px -8px 0 var(--accent);
 }
+
+/* Budget */
+.icon-budget {
+    border: 2px solid var(--primary);
+    border-radius: 4px;
+}
+.icon-budget::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 2px;
+    background: var(--primary);
+    top: 8px;
+    left: 3px;
+}
+
+/* Upcoming */
+.icon-upcoming {
+    border: 2px solid var(--secondary);
+    border-radius: 50%;
+}
+.icon-upcoming::before {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 6px;
+    background: var(--secondary);
+    top: 3px;
+    left: 9px;
+}
+.icon-upcoming::after {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 2px;
+    background: var(--secondary);
+    top: 9px;
+    left: 9px;
+}
+
+/* Goals */
+.icon-goals {
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+}
+.icon-goals::before {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    top: 6px;
+    left: 6px;
+}
+
+/* History */
+.icon-history::before
+{
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: var(--text);
+
+    top: 4px;
+
+    box-shadow: 0 6px 0 var(--text), 0 12px 0 var(--text);
+}
