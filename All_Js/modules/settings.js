@@ -13,7 +13,7 @@ export function renderSettings(view) {
             <button id="add-cat">Ajouter</button>
         </div>
 
-        <!-- Liste -->
+
         <div id="categories-list"></div>
     `;
     displayCategories();
@@ -37,7 +37,7 @@ function displayCategories() {
                 ${cat.name}
             </h3>
 
-            <!-- INPUT SOUS-CATEGORIE -->
+
             <input type="text" placeholder="Nouvelle sous-catégorie" id="sub-${cat.id}">
 
             <button data-id="${cat.id}" class="add-sub">
@@ -128,7 +128,7 @@ function addSubCategory(event) {
 
     const categories = getCategories();
 
-    // Finding the right categorie
+    // Finding the right category
     const category = categories.find(c => c.id === catId);
 
     const newSub = {

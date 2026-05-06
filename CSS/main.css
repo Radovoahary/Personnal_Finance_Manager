@@ -28,6 +28,7 @@ button {
     padding: 8px 12px;
     color: white;
     cursor: pointer;
+    margin-bottom: 5px;
 }
 
 /* Liste sous-catégories */
@@ -36,14 +37,12 @@ ul {
     padding-left: 15px;
 }
 
-/* Élément */
 li {
     margin-bottom: 5px;
     display: flex;
     justify-content: space-between;
 }
 
-/* Bouton suppression */
 .delete-sub {
     background: transparent;
     border: none;
