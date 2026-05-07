@@ -61,21 +61,39 @@
         </aside>
     </div>
 
-    <h1>Budget</h1>
-    <div class="card">
-        <select id="type">
-            <option value="income">Revenu</option>
-            <option value="expense">Dépenses</option>
-        </select>
-        <input type="text" id="label" placeholder="Description">
-        <input type="number" id="amount" placeholder="Montant">
-        <select id="category"></select>
-        <select id="subcategory"></select>
+    <h1>Dashboard</h1>
+    <div class="kpi-container">
+        <!-- Revenu -->
+        <div class="card kpi-card">
+            <h3>Revenus</h3>
+            <p id="income-total">0 ar</p>
+        </div>
 
-        <input type="date" id="date">
-        <button id="add-transaction">Ajouter</button>
+        <!-- Dépense -->
+         <div class="card kpi-card">
+            <h3>Dépense</h3>
+            <p id="expense-total">0 ar</p>
+         </div>
+
+         <!-- Solde -->
+          <div class="card kpi-card">
+            <h3>Solde</h3>
+            <p id="balance-total">0 ar</p>
+          </div>
+
+          <!-- Transactions -->
+           <div class="card kpi-card">
+                <h3>Transactions</h3>
+                <p id="transaction-count">0</p>
+           </div>
     </div>
-    <div id="transactions-list"></div>
+
+    <!-- Graphique -->
+    <div class="card"> 
+        <h2>Répartition des dépenses</h2>
+        <!-- Canvas -->
+         <canvas id="expense-chart" width="300" height="300"></canvas>
+    </div>
 </body>
 <script type="module" src="All_Js/app.js"></script>
 </html>
