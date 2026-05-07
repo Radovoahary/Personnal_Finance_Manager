@@ -42,3 +42,66 @@ export function renderDashboard(view)
     // Dessiner graphique
     drawExpensiveChart();
 }
+
+function loadDashboardData()
+{
+    const transactions = getTransactions();
+    let income = 0;
+    let expense = 0;
+
+    transactions.forEach(transaction => {
+        if (transaction.type === "income")
+        {
+            income += transaction.amount;
+        }
+        else
+        {
+            expense += transaction.amount;
+        }
+        const balance = income - expense;
+
+        //Affichage
+        document.getElementById("income-total").textContent = income + "Ar";
+        document.getElementById("expense-total").textContent = expense + "Ar";
+        document.getElementById("balance-total").textContent = balance + "Ar";
+        document.getElementById("transaction-count").textContent = transaction.length;
+
+    });
+}
+
+function drawExpenseChart()
+{
+    const canvas = document.getElementById("expense-chart");
+    const ctx = canvas.getContext("2d");
+    const transactions = getTransactions();
+    const categories = getCategories();
+    //Pour stocker les montant
+    const categoryTotals = {};
+    transactions.forEach(transaction => {
+        if (transaction.type !== "expense") return;
+
+        //Ajouter le montant
+        if (!categoryTotals[transaction.categoryId])
+        {
+            categoryTotals[transaction.categoryId] = 0;
+        }
+        categoryTotals[transaction.categoryId] += transaction.amount;
+    });
+
+    //Centre du cercle
+    const centerX = 150;
+    const centerY = 150;
+
+    const radius = 100;
+    let startAngle = 0;
+
+    const totalExpense = Object.values(categoryTotals).reduce(a, b => a + b, 0);
+    for (const categoryId in categoryTotals)
+    {
+        const amount = categoryTotals[categoryId];
+        //Angle
+        const sliceAngle = (amount / totalExpense) * Math.PI * 2;
+        const category = categories.find(c => c.id ==categoryId);
+        
+    }
+}
