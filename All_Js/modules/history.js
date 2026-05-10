@@ -103,3 +103,191 @@ export function renderHistory(view) {
     document.getElementById("apply-filters")
         .addEventListener("click", applyFilters);
 }
+
+function loadCategories() {
+
+    // Select
+    const select =
+        document.getElementById("filter-category");
+
+    // Catégories
+    const categories =
+        getCategories();
+
+    // Ajouter options
+    categories.forEach(category => {
+
+        select.innerHTML += `
+        
+            <option value="${category.id}">
+                ${category.name}
+            </option>
+        `;
+    });
+}
+
+//Apliquer les filtres
+function applyFilters() {
+
+    // Transactions
+    let transactions =
+        getTransactions();
+
+    // Valeurs des filtres
+    const type =
+        document.getElementById("filter-type").value;
+
+    const category =
+        document.getElementById("filter-category").value;
+
+    const startDate =
+        document.getElementById("filter-start").value;
+
+    const endDate =
+        document.getElementById("filter-end").value;
+    if (type) {
+
+        transactions =
+            transactions.filter(transaction => {
+
+                return transaction.type === type;
+            });
+    }
+
+    if (category) {
+
+        transactions =
+            transactions.filter(transaction => {
+
+                return transaction.categoryId ==
+                    Number(category);
+            });
+    }
+    if (startDate) {
+
+        transactions =
+            transactions.filter(transaction => {
+
+                return transaction.date >= startDate;
+            });
+    }
+    //Filtre du date de fin
+    if (endDate) {
+
+        transactions =
+            transactions.filter(transaction => {
+
+                return transaction.date <= endDate;
+            });
+    }
+
+    // Affichage
+    displayTransactions(transactions);
+
+    // KPI
+    updateKPI(transactions);
+}
+
+//Affichage des trnsactions filtrés
+function displayTransactions(transactions) {
+
+    // Container
+    const container =
+        document.getElementById("history-list");
+
+    // Vider
+    container.innerHTML = "";
+
+    // Aucune transaction
+    if (transactions.length === 0) {
+
+        container.innerHTML =
+            "<p>Aucune transaction</p>";
+
+        return;
+    }
+
+    // Pour chaque transaction
+    transactions.forEach(transaction => {
+
+        // Carte
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "card history-card";
+
+        // Type texte
+        const typeText =
+            transaction.type === "income"
+                ? "Revenu"
+                : "Dépense";
+
+        div.innerHTML = `
+
+            <h3>${transaction.label}</h3>
+
+            <p>
+                ${transaction.amount} Ar
+            </p>
+
+            <p>
+                ${typeText}
+            </p>
+
+            <small>
+                ${transaction.date}
+            </small>
+        `;
+
+        container.appendChild(div);
+    });
+}
+//Mettre à jour KPI
+function updateKPI(transactions) {
+
+    let income = 0;
+    let expense = 0;
+
+    // Calculs
+    transactions.forEach(transaction => {
+
+        if (transaction.type === "income") {
+
+            income += transaction.amount;
+        }
+
+        else {
+
+            expense += transaction.amount;
+        }
+    });
+
+    // Solde
+    const balance =
+        income - expense;
+
+    // Moyenne
+    const average =
+        transactions.length > 0
+            ? (income + expense)
+                / transactions.length
+            : 0;
+
+    // Affichage
+    document.getElementById("history-income")
+        .textContent =
+        income + " Ar";
+
+    document.getElementById("history-expense")
+        .textContent =
+        expense + " Ar";
+
+    document.getElementById("history-balance")
+        .textContent =
+        balance + " Ar";
+
+    document.getElementById("history-average")
+        .textContent =
+        average.toFixed(0) + " Ar";
+}
