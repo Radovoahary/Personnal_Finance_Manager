@@ -1,6 +1,8 @@
 import { renderSettings } from "./modules/settings.js";
 import { renderBudget } from "./modules/budgets.js";
 import { renderDashboard } from "./modules/dashboard.js";
+import { renderGoals } from "./modules/goals.js";
+
 switch (viewName)
 {
     case "settings":
@@ -8,6 +10,9 @@ switch (viewName)
     break;
     case "dashboard":
     renderDashboard(view);
+    break;
+    case "goals":
+    renderGoals(view);
     break;
 }
 
