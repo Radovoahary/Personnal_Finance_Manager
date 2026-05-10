@@ -102,6 +102,20 @@ function drawExpenseChart()
         //Angle
         const sliceAngle = (amount / totalExpense) * Math.PI * 2;
         const category = categories.find(c => c.id ==categoryId);
-        
+        ctx.fillStyle = category ? category.color : "#FFFFFF";
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(
+            centerX, centerY, radius, startAngle, startAngle + sliceAngle
+        );
+        ctx.closePath();
+        ctx.fill();
+
+        //Mise à jour de l'angle
+        startAngle += sliceAngle;
     }
+    ctx.fillStyle = "#07031C";
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, 50, 0, Math.PI * 2);
+    ctx.fill();
 }
