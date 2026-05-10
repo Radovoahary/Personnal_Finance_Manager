@@ -49,7 +49,40 @@ li {
     color: red;
     cursor: pointer;
 }
+.kpi-container {
 
+    display: grid;
+
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+.kpi-card {
+
+    text-align: center;
+}
+
+/* Valeurs KPI */
+.kpi-card p {
+
+    margin-top: 10px;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    color: var(--primary);
+}
+
+/* Canvas */
+canvas {
+
+    display: block;
+
+    margin: auto;
+}
 /* .icon {
     width: 20px;
     height: 20px;
