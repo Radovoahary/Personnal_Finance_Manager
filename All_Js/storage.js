@@ -1,6 +1,23 @@
 const CATEGORY_KEY = "pfm-categories";
 const TRANSACTION_KEY = "pfm-transaction";
+const UPCOMING_KEY = "pfm_upcoming";
+export function getUpcoming()
+{
+    const data = localStorage.getItem(UPCOMING_KEY);
 
+    if (!data) return [];
+
+    return JSON.parse(data);
+}
+
+// sauvegarder dépenses à venir
+export function saveUpcoming(upcoming)
+{
+    localStorage.setItem(
+        UPCOMING_KEY,
+        JSON.stringify(upcoming)
+    );
+}
 export function getCategories()
 {
     const data = localStorage.getItem(CATEGORY_KEY);
