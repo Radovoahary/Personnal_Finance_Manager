@@ -132,109 +132,154 @@ select {
     background: #241B4B;
     color: white;
 }
-/* .icon {
-    width: 20px;
-    height: 20px;
-    display: inline-block;
-    margin-right: 10px;
-    position: relative;
-}
-
-.icon-dashboard::before
-{
-    content: "";
-    position: absolute;
-    width: 4px;
-    height: 12px;
-    background: var(--primary);
-    left: 0;
-    bottom: 0;
-    box-shadow: 6px -4px 0 var(--secondary), 12px -8px 0 var(--accent);
-}
-
-/* 
-.icon-budget {
-    border: 2px solid var(--primary);
-    border-radius: 4px;
-}
-.icon-budget::before {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 2px;
-    background: var(--primary);
-    top: 8px;
-    left: 3px;
-}
-
-/* 
-.icon-upcoming {
-    border: 2px solid var(--secondary);
-    border-radius: 50%;
-}
-.icon-upcoming::before {
-    content: "";
-    position: absolute;
-    width: 2px;
-    height: 6px;
-    background: var(--secondary);
-    top: 3px;
-    left: 9px;
-}
-.icon-upcoming::after {
-    content: "";
-    position: absolute;
-    width: 5px;
-    height: 2px;
-    background: var(--secondary);
-    top: 9px;
-    left: 9px;
-}
-
-/* Goals
-.icon-goals {
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-}
-.icon-goals::before {
-    content: "";
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-    top: 6px;
-    left: 6px;
-}
-
-/* 
-.icon-history::before
-{
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 2px;
-    background: var(--text);
-
-    top: 4px;
-
-    box-shadow: 0 6px 0 var(--text), 0 12px 0 var(--text);
-}
-.icon-settings {
-    border: 2px solid var(--text-muted);
-    border-radius: 50%;
-}
-.icon-settings::before {
-    content: "";
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    background: var(--text-muted);
-    border-radius: 50%;
-    top: 6px;
-    left: 6px;
-} */
 .nav-btn {
+
     display: flex;
+
     align-items: center;
+
+    gap: 12px;
+
+    background: transparent;
+
+    border: none;
+
+    color: var(--text);
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    font-size: 15px;
+}
+
+/* Hover */
+.nav-btn:hover {
+    background: rgba(255,255,255,0.05);
+    transform: translateX(4px);
+}
+.nav-btn.active {
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+    );
+    box-shadow:
+        0 0 15px rgba(80,77,156,0.4);
+}
+/* CARDS */
+.card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 18px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+/* Hover */
+.card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.1);
+}
+/* INPUTS */
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: #21174A;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+/* Focus */
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow:
+        0 0 10px rgba(80,77,156,0.3);
+}
+/* Buttons */
+button {
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+    );
+    border: none;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+/* Hover */
+button:hover {
+    transform: scale(1.03);
+    opacity: 0.95;
+}
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0E0828;
+}
+::-webkit-scrollbar-thumb {
+
+    background: var(--primary);
+    border-radius: 20px;
+}
+.empty-state {
+    text-align: center;
+    opacity: 0.6;
+    padding: 40px;
+}
+/* ANIMATIONS APPARITIONS DES CARDS */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+}
+/* Cards animées */
+.card {
+
+    animation:
+        fadeUp 0.5s ease;
+}
+
+/* KPI animation */
+.kpi-card:hover {
+
+    transform:
+        translateY(-5px)
+        scale(1.02);
+
+    box-shadow:
+        0 10px 25px rgba(80,77,156,0.25);
+}
+button:active {
+    transform:
+        scale(0.96);
+}
+.card {
+    box-shadow: var(--shadow);
 }
