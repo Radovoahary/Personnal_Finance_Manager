@@ -190,7 +190,7 @@ pfm_settings
 ## 1. Cloner le repository
 
 ```bash
-git clone https://github.com/VOTRE-USERNAME/personal-finance-manager.git
+git clone https://github.com/Radovoahary/personal-finance-manager.git
 ```
 
 ---
@@ -325,21 +325,10 @@ Améliorations possibles :
 - notifications,
 - graphiques avancés,
 - responsive mobile complet,
-- backend Node.js,
 - base de données.
 
 ---
 
-# Déploiement
-
-Le projet peut être déployé facilement sur :
-
-- Netlify,
-- Vercel.
-
-Aucune dépendance npm n’est nécessaire.
-
----
 
 # Auteur
 
